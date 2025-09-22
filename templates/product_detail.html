@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+
+<style>
+    body {
+        background: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .product-container {
+        margin: 50px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .product-container img {
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease-in-out;
+        width: 100%;
+        max-height: 400px;
+        object-fit: cover;
+    }
+
+    .product-container img:hover {
+        transform: scale(1.05);
+    }
+
+    .product-info {
+        padding: 20px;
+    }
+
+    .product-info h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 15px;
+    }
+
+    .product-info p {
+        font-size: 15px;
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .product-info h4 {
+        font-size: 22px;
+        font-weight: bold;
+        color: #2575fc;
+        margin-bottom: 25px;
+    }
+
+    .btn-success {
+        padding: 12px 25px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #11998e, #38ef7d);
+        border: none;
+        transition: 0.3s ease-in-out;
+    }
+
+    .btn-success:hover {
+        background: linear-gradient(90deg, #38ef7d, #11998e);
+        transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="product-container row">
+    <div class="col-md-6">
+        <img src="{{ url_for('static', filename='images/' ~ product.image) }}" class="img-fluid" alt="{{ product.name }}">
+    </div>
+    <div class="col-md-6 product-info">
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+        <h4>${{ product.price }}</h4>
+        <a href="{{ url_for('shop.add_to_cart', id=product.id) }}" class="btn btn-success">Add to Cart</a>
+    </div>
+</div>
+
+{% endblock %}

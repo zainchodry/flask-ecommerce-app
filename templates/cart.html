@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+
+<style>
+    body {
+        background: #f4f6f9;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+        margin: 30px 0;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .cart-container {
+        max-width: 800px;
+        margin: auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    .table th, .table td {
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .table th {
+        background: #2575fc;
+        color: #fff;
+        font-size: 16px;
+    }
+
+    .table tr:hover {
+        background: #f1f5ff;
+    }
+
+    .cart-total {
+        text-align: right;
+        font-size: 20px;
+        font-weight: bold;
+        color: #222;
+        margin-top: 15px;
+    }
+
+    .btn-primary {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #6a11cb, #2575fc);
+        border: none;
+        transition: 0.3s ease-in-out;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(90deg, #2575fc, #6a11cb);
+        transform: scale(1.05);
+    }
+
+    p {
+        text-align: center;
+        font-size: 16px;
+        margin-top: 30px;
+        color: #555;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="cart-container">
+    <h2>Your Cart</h2>
+    {% if products %}
+    <table class="table">
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+        </tr>
+        {% for item in products %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.qty }}</td>
+            <td>${{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <div class="cart-total">Total: ${{ total }}</div>
+    <a href="{{ url_for('shop.checkout') }}" class="btn btn-primary">Proceed to Checkout</a>
+    {% else %}
+    <p>Your cart is empty.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

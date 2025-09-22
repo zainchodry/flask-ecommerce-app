@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Shop{% endblock %}
+{% block content %}
+
+<style>
+    body {
+        background: #f9f9f9;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+        margin: 30px 0;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: 0.3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+        height: 220px;
+        object-fit: cover;
+        transition: 0.3s ease-in-out;
+    }
+
+    .card img:hover {
+        transform: scale(1.05);
+    }
+
+    .card-body {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .card-body h5 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #222;
+    }
+
+    .card-body p {
+        font-size: 14px;
+        color: #555;
+    }
+
+    .card-body strong {
+        font-size: 16px;
+        color: #2575fc;
+    }
+
+    .btn {
+        border-radius: 8px;
+        padding: 8px 15px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-primary {
+        background: linear-gradient(90deg, #6a11cb, #2575fc);
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(90deg, #2575fc, #6a11cb);
+        transform: scale(1.05);
+    }
+
+    .btn-success {
+        background: linear-gradient(90deg, #11998e, #38ef7d);
+        border: none;
+    }
+
+    .btn-success:hover {
+        background: linear-gradient(90deg, #38ef7d, #11998e);
+        transform: scale(1.05);
+    }
+</style>
+
+<h2>Products</h2>
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' ~ product.image) }}" class="card-img-top" alt="{{ product.name }}">
+            <div class="card-body">
+                <h5>{{ product.name }}</h5>
+                <p>{{ product.description[:100] }}...</p>
+                <p><strong>${{ product.price }}</strong></p>
+                <a href="{{ url_for('shop.product_detail', id=product.id) }}" class="btn btn-primary btn-sm">View</a>
+                <a href="{{ url_for('shop.add_to_cart', id=product.id) }}" class="btn btn-success btn-sm">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

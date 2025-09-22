@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Add Product{% endblock %}
+{% block content %}
+
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 25px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: bold;
+        color: #2c3e50;
+    }
+    .form-container label {
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    .form-control {
+        border-radius: 8px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        transition: all 0.2s ease-in-out;
+    }
+    .form-control:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 6px rgba(40,167,69,0.4);
+    }
+    .btn-success {
+        width: 100%;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 12px;
+        border-radius: 8px;
+        transition: 0.3s ease-in-out;
+    }
+    .btn-success:hover {
+        background-color: #218838;
+        transform: scale(1.02);
+    }
+</style>
+
+<div class="form-container">
+    <h2>➕ Add Product</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="name">Product Name</label>
+            <input type="text" name="name" id="name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="description">Description</label>
+            <textarea name="description" id="description" class="form-control" rows="4" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="price">Price ($)</label>
+            <input type="number" name="price" id="price" step="0.01" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="category">Category</label>
+            <input type="text" name="category" id="category" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="stock">Stock Quantity</label>
+            <input type="number" name="stock" id="stock" class="form-control" required>
+        </div>
+        <button class="btn btn-success">Add Product</button>
+    </form>
+</div>
+
+{% endblock %}
